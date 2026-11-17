@@ -17,6 +17,8 @@ Built for the AI Orchestration for Non-technical operators course at RiftLab.
 - `/deep-research`: a four-agent research team that returns verified, cited findings
 - `/decision-council`: a board of advisors that pressure-tests a real decision and hands back one recommendation
 - `/setup-my-context`: run once after installing to interview you and write your identity files
+- `/map-my-work`: find the repeating tasks in your work, rank them by time, and pick the first one to build
+- `/break-down-workflow`: turn one task into a plan Claude can follow, test it on a real case, then build it as a skill
 
 **Agents** that power the work: three thinking partners (researcher, critical-thinker, coach) for direct `@`-mention, plus the two skill teams (oracle, hermes, athena, scribe behind `/deep-research`; CMO, CFO, COO, GC behind `/decision-council`).
 
