@@ -23,6 +23,13 @@ Rules that hold throughout:
 
 **Pick the task.** If `<HOME>/delegation-map.md` exists, read it and offer the "Build next" task. If there's no map file, ask: "Do you have your delegation map? Paste it, or tell me the task in one line: when X, I always Y."
 
+**Read the posture.** If the map gives the task a posture, it sets how the plan handles checks:
+- **Claude does it, you glance:** one light check: they skim the output before using it.
+- **Claude drafts, you review:** a full review step before anything goes out. Claude never sends.
+- **Not yet:** start by writing down how they judge it, as criteria with an example of each, before drafting any plan. If they can't do that today, save the criteria so far under "Still needed" and stop there.
+- **Stays yours:** don't build it. Offer to help them prepare for it instead.
+If there's no map, ask: "Should Claude do this with you glancing at it, or draft it for you to review properly?"
+
 **Check the size.** If the task has more than one deliverable, runs over several days, or goes to different people, propose the smaller piece to build first.
 
 **Check what kind of task it is.** If it decides something about a person or handles personal data (applicants, staff, patients, customers' accounts), read "When the task involves people or personal data" below now, and follow it from the start.
@@ -160,7 +167,7 @@ Add a "Rules for this one" section to the plan with these points in their words.
 
 1. Is every step one they confirmed? Any "(guess)" they haven't answered goes under "Still needed".
 2. Does every input say how it reaches Claude?
-3. Is there a checkpoint before anything reaches another person?
+3. Do the checks match the posture, with a full review before anything reaches another person on "Claude drafts, you review" tasks?
 4. Is everything that changes each time an "Ask me each time" item, not a guess?
 5. Does the plan say how strong the test run was?
 6. Would a new hire understand the plan without asking you anything?

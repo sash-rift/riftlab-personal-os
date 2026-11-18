@@ -1,6 +1,6 @@
 ---
 name: map-my-work
-description: Builds the user's delegation map, a ranked list of the repeating tasks in their work that AI could take on, and helps them pick the first one to build. Runs the "When X, I always Y" exercise as a short conversation, splits tasks that are really several jobs, works out the hours each one takes, and saves the result as delegation-map.md in their home folder. Also updates an existing map. Use when the user says "map my work", "build my delegation map", "what should I hand off to AI", "what should I automate first", "update my map", or is starting the course's first build.
+description: Builds the user's delegation map, a ranked list of the repeating tasks in their work that AI could take on, and helps them pick the first one to build. Runs the "When X, I always Y" exercise as a short conversation, splits tasks that are really several jobs, works out the hours each one takes, sets how much the user stays in the loop on each, and saves the result as delegation-map.md in their home folder. Also updates an existing map. Use when the user says "map my work", "build my delegation map", "what should I hand off to AI", "what should I automate first", "update my map", or is starting the course's first build.
 ---
 
 # Map my work
@@ -45,7 +45,7 @@ Split only with their OK, and note what each split came from.
 
 Set aside, don't delete:
 
-- **Keep as is:** tasks that should stay with them (a relationship, or a judgment only they can make) and tasks that are already quick and fine. One line each on how AI could help, if it could.
+- **Keep as is:** tasks that are already quick and fine as they are. One line each on how AI could help, if it could. (Tasks that should stay theirs get the posture "Stays yours" in Step 4.)
 - **Projects:** one-off or yearly projects like an event or an annual plan. Their repeating pieces can go on the map.
 
 ## Step 3: How often and how long
@@ -63,23 +63,28 @@ If they answer only some, fill the rest with your estimate marked (guess) and as
 
 **Hours a month** is times a month multiplied by minutes, divided by 60, rounded to the nearest half hour. Show the table.
 
-## Step 4: Mark where they'd check
+## Step 4: Set the posture
 
-Ask once: "Which of these would cause real trouble if AI got them wrong? Think of anything that goes to a client or customer, a funder, your boss or the public." Mark those **Review before it goes out**.
+The posture says how much of themselves the user keeps in the loop on each task. It decides what can be built and how. There are four:
 
-Also mark these yourself, and say why in one line:
+- **Claude does it, you glance:** low stakes. Claude produces it and they skim it before using it. Easiest first builds.
+- **Claude drafts, you review:** a mistake would cause real trouble. Claude drafts, they review properly before anything goes out, and Claude never sends.
+- **Not yet:** they judge it by feel ("I know a good one when I see it"), so the criteria need writing down before Claude can help.
+- **Stays yours:** mostly about a relationship, or a judgment only they can make. AI can help them prepare, but the task isn't built.
 
-- Anything that **decides something about a person**: hiring, pay, performance, who gets a service or a refund.
-- Anything that **decides about money**: discounts, approvals, pricing.
-- Anything that goes out with **people's names and amounts** in it, like donor letters or invoices.
+Propose a posture for every row yourself, then ask once: "Here's how much I'd keep you in the loop on each. Change any that feel wrong. And for [the person or money tasks], do you have written rules for how you decide, or is it more by feel?" Their answer settles "Claude drafts, you review" versus "Not yet". Use these rules when proposing:
 
-Everything else is **Glance at it**.
+- Anything that goes to a client or customer, a funder, their boss or the public: at least **Claude drafts, you review**.
+- Anything that **decides something about a person** (hiring, pay, performance, who gets a service or a refund), **decides about money** (discounts, approvals, pricing), or goes out to other people with **names and amounts** in it: **Claude drafts, you review**, or **Not yet** if they have no written criteria. Say why in one line.
+- They can move a task to a more careful posture freely. If they want one of the tasks above moved to "Claude does it, you glance", say once why you'd keep the review; their choice wins.
+
+Move every "Stays yours" task out of the table into "Keep as is".
 
 ## Step 5: Rank and pick
 
 Sort by hours a month, biggest first; on a tie, the one with more minutes each time goes higher. Number the rows in that order.
 
-Take the highest task that's also the one they want gone, or near it, and ask one question about it:
+Take the highest task that's also the one they want gone, or near it, and ask one question about it (if it fails a test below, ask the same about the next one down):
 
 > "Could you explain how you do this to a new hire today, or is it more 'I know a good one when I see it'? And will you have a real one to try it on in the next week or so?"
 
@@ -88,9 +93,9 @@ Then recommend the first build: the highest task that passes all four tests:
 1. **They want it gone.**
 2. **They could explain it to a new hire.** "I know it when I see it" means not yet: the criteria need writing down first.
 3. **Real material exists.** There's a real case coming up soon, or last time's real inputs to test on.
-4. **It's a sensible first build.** Not something that decides about a person. Slide decks and tasks that need live access to a system they log into are harder first builds: fine as a later build, so pick something else first if there's a close alternative.
+4. **It's a sensible first build.** Its posture isn't "Not yet", and it doesn't decide about a person. Slide decks and tasks that need live access to a system they log into are harder first builds: fine as a later build, so pick something else first if there's a close alternative.
 
-Use "Glance at it" only to break a tie. Say which one you'd pick and why in two sentences. If their own choice fails a test, say which one and what it means ("The data for that report won't exist until January, so we'd test it on last quarter's real numbers"). Their choice wins.
+If two tasks are close, prefer "Claude does it, you glance" over "Claude drafts, you review": it's quicker to get right. A "Not yet" task can become "Build next" only once they've written down how they judge it. Say which one you'd pick and why in two sentences. If their own choice fails a test, say which one and what it means ("The data for that report won't exist until January, so we'd test it on last quarter's real numbers"). Their choice wins, with one exception: a "Not yet" task can't be "Build next" until they've written down how they judge it. Offer to start on that with `/break-down-workflow`, and put the next task as "Build next" in the meantime.
 
 ## Step 6: Save the map
 
@@ -106,12 +111,13 @@ Last updated: [today's date]
 
 ## The map
 
-| # | When... I always... | Times a month | Minutes each | Hours a month | Your check | Built as |
+| # | When... I always... | Times a month | Minutes each | Hours a month | Posture | Built as |
 |---|---|---|---|---|---|---|
-| 1 | When ..., I always ... | 4 | 90 | 6 | Review before it goes out | |
+| 1 | When ..., I always ... | 4 | 90 | 6 | Claude drafts, you review | |
 
 ## Keep as is
-- [Tasks that stay theirs or are already fine, with one line on how AI could help if it could]
+- [Stays yours: tasks that are theirs to do, with one line on how AI could help them prepare]
+- [Already fine: quick tasks that don't need building]
 
 ## Projects
 - [One-off or yearly projects, not ranked]
@@ -142,7 +148,7 @@ Tell them to save both somewhere they'll find them. End there.
 1. Read the map. Check `<HOME>/skills/` or the skills you can see for anything built since, and put those names in "Built as".
 2. Summarize in two lines: how many tasks, what's "Build next", what's built. Ask what's no longer relevant; move those to Notes with the date.
 3. Look for new work the same way as a first run: offer the calendar and email scan if connected, then ask the "other rhythms" question. Where the calendar shows a different frequency for an existing row, ask and fix it.
-4. If the map uses older columns, convert every row to times a month, minutes each and hours a month, and tell them which numbers changed.
+4. If the map uses older columns, convert every row to times a month, minutes each and hours a month, and replace any "Your check" column with a posture from Step 4. Tell them what changed.
 5. New tasks go through Steps 2 to 4 and get ranked in. If "Build next" is built, recommend the next one with the Step 5 tests.
 6. Save one backup as `delegation-map.backup-[date]-[time].md`, write the map, update "Last updated", then use the Step 7 hand-off.
 
@@ -152,6 +158,6 @@ Tell them to save both somewhere they'll find them. End there.
 2. Is every line a real "When X, I always Y", specific enough to build from?
 3. Were splits made with their OK, using their pieces?
 4. Are hours a month worked out the same way on every row?
-5. Are person, money and names-and-amounts tasks marked "Review before it goes out"?
+5. Does every row have a posture, with person, money and names-and-amounts tasks at "Claude drafts, you review" or "Not yet" unless they chose otherwise?
 6. Is there exactly one "Build next", and did you name any test it fails?
 7. Any em dashes? Replace them.
