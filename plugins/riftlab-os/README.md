@@ -1,6 +1,6 @@
 # riftlab-os
 
-The RiftLab Personal AI OS, as a Claude plugin: a set of skills that help business leaders, founders, and anyone building their own business set up an AI operating system for their work.
+The RiftLab AI OS, as a Claude plugin: a set of skills that help business leaders, founders, and anyone building their own business set up an AI operating system for their work.
 
 Installs eleven skills and the agents behind two of them:
 

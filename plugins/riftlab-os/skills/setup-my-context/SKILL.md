@@ -1,11 +1,11 @@
 ---
 name: setup-my-context
-description: One-time setup for the Personal AI OS. Interviews the user about who they are and how they work, then builds two things. First, the text for their account instructions in the Claude app (Settings > Your Claude), which Claude reads in every conversation. Second, a home folder of Markdown files (CLAUDE.md, about-me, projects, references) that Claude reads when the folder is connected in the desktop app or opened in Claude Code. Explains what goes where as it goes, and keeps anything the user already set up. Use right after installing the plugin, or when the user says "help me set up my context", "set up my personal OS", "onboard me", "run the RiftLab OS setup", or "personalize my AI".
+description: One-time setup for the RiftLab AI OS. Interviews the user about who they are and how they work, then builds two things. First, the text for their account instructions in the Claude app (Settings > Your Claude), which Claude reads in every conversation. Second, a home folder of Markdown files (CLAUDE.md, about-me, projects, references) that Claude reads when the folder is connected in the desktop app or opened in Claude Code. Explains what goes where as it goes, and keeps anything the user already set up. Use right after installing the plugin, or when the user says "help me set up my context", "set up my personal OS", "onboard me", "run the RiftLab OS setup", or "personalize my AI".
 ---
 
-# Set up the Personal AI OS
+# Set up the RiftLab AI OS
 
-This is the one-time personalization for the Personal AI OS. The plugin already installed the skills and agents. This runs a short interview, then builds the user's context in two places and teaches them what each place is for.
+This is the one-time personalization for the RiftLab AI OS. The plugin already installed the skills and agents. This runs a short interview, then builds the user's context in two places and teaches them what each place is for.
 
 ## The model you are teaching
 

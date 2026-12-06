@@ -1,7 +1,7 @@
 {
   "name": "riftlab-os",
   "version": "1.3.0",
-  "description": "RiftLab Personal AI OS: skills for prompt coaching, business coaching, stress-testing decisions, daily briefs, meeting prep, humanizing text, mapping and building workflows, deep research, and a decision council. After installing, run the identity interview to personalize your setup.",
+  "description": "RiftLab AI OS, an AI operating system for business leaders and founders: skills for prompt coaching, business coaching, stress-testing decisions, daily briefs, meeting prep, humanizing text, mapping and building workflows, deep research, and a decision council. After installing, run the identity interview to personalize your setup.",
   "author": {
     "name": "Sash Mohapatra",
     "email": "sash@riftlab.ai"

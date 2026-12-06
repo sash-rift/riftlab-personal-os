@@ -1,10 +1,12 @@
-# RiftLab Personal AI OS
+# RiftLab AI OS
+
+An AI operating system for business leaders and founders.
 
 A set of Claude skills for business leaders, founders, and anyone building their own business. It helps you set up an AI operating system for your work: Claude learns who you are and how you work, helps you find the work worth handing to AI and build it, and supports the thinking a leader does every week, from research and decisions to growing a business.
 
 You install it once as a Claude plugin. A one-time `/setup-my-context` interview then teaches Claude about you, so every conversation starts from your context.
 
-![RiftLab Personal AI OS: your context, and five groups of skills built on it](assets/architecture.svg)
+![RiftLab AI OS: your context, and five groups of skills built on it](assets/architecture.svg)
 
 ## What you get
 

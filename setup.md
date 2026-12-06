@@ -1,6 +1,6 @@
 # This kit is now a Claude plugin
 
-The RiftLab Personal AI OS is no longer installed by running this file. It installs through Claude's plugin system, plus a one-time `/setup-my-context` skill.
+The RiftLab AI OS is no longer installed by running this file. It installs through Claude's plugin system, plus a one-time `/setup-my-context` skill.
 
 If you were told to "follow setup.md," do these two steps instead:
 
