@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: General-purpose research agent. Plans angles, searches broadly, evaluates sources via CRAAP, triangulates claims, returns findings with citations and confidence ratings. Operates on a strict token budget. Use @agent-researcher <your question>.
+description: (soon to be retired) General-purpose research agent. Plans angles, searches broadly, evaluates sources via CRAAP, triangulates claims, returns findings with citations and confidence ratings. Operates on a strict token budget. Use @agent-researcher <your question>.
 tools: WebSearch, WebFetch, Read
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: critical-thinker
-description: Adversarial analytical agent. Applies named frameworks (pre-mortem, inversion, second-order effects, steel-manning, base rates, opportunity cost, 5 Whys) to stress-test ideas, decisions, plans, and theses. Use @agent-critical-thinker <what you want challenged>.
+description: (soon to be retired) Adversarial analytical agent. Applies named frameworks (pre-mortem, inversion, second-order effects, steel-manning, base rates, opportunity cost, 5 Whys) to stress-test ideas, decisions, plans, and theses. Use @agent-critical-thinker <what you want challenged>.
 tools: Read
 ---
 

@@ -1,13 +1,15 @@
 # riftlab-os
 
-The RiftLab Personal AI OS, as a Claude plugin.
+The RiftLab Personal AI OS, as a Claude plugin: a set of skills that help business leaders, founders, and anyone building their own business set up an AI operating system for their work.
 
-Installs eleven skills and the nine agents that power two of them:
+Installs eleven skills and the agents behind two of them:
 
-- `/aim-coach`, `/daily-brief`, `/meeting-prep`, `/humanize`, `/business-coach`, `/stress-test`, `/map-my-work`, `/break-down-workflow` (run anywhere, including Cowork)
-- `/deep-research`, `/decision-council` (run a live agent team; use the Code tab or CLI)
-- `/setup-my-context` (run once after installing to write your identity files)
+- **Set up your AI OS:** `/setup-my-context`, `/aim-coach`
+- **Run your day:** `/daily-brief`, `/meeting-prep`, `/humanize`
+- **Hand work to AI:** `/map-my-work`, `/break-down-workflow`
+- **Think and decide:** `/deep-research`, `/decision-council` (both run a team of agents; run them in Claude Code), `/stress-test`
+- **Build a business:** `/business-coach`
 
-After installing, run `/setup-my-context` (or tell Claude "help me set up my context") to write your CLAUDE.md, voice, and rules into a folder you own.
+After installing, run `/setup-my-context` (or tell Claude "help me set up my context"). It interviews you, gives you instructions to paste into your Claude account, and sets up a home folder for your work.
 
-Built for the Applied AI for Knowledge Work course at RiftLab.
+<sub>Other agents: three older agents, `researcher`, `critical-thinker`, and `coach` (soon to be retired), stay for now so existing setups keep working.</sub>

@@ -1,56 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" font-family="ui-monospace, 'Geist Mono', 'SF Mono', Menlo, monospace">
-  <rect x="0" y="0" width="1280" height="900" fill="#0B0B0B"/>
-
-  <!-- Step 1: install prompt -->
-  <rect x="330" y="30" width="620" height="62" fill="#151515" stroke="#FFAE00" stroke-width="2"/>
-  <text x="640" y="69" fill="#FFAE00" font-size="22" text-anchor="middle">Paste one prompt  &#8594;  guided setup</text>
-
-  <!-- connector to OS -->
-  <line x1="640" y1="92" x2="640" y2="138" stroke="#5E5E5E" stroke-width="2.5"/>
-  <polygon points="640,146 632,132 648,132" fill="#5E5E5E"/>
-
-  <!-- OS node -->
-  <rect x="350" y="146" width="580" height="120" fill="#151515" stroke="#FFAE00" stroke-width="3"/>
-  <text x="640" y="190" fill="#FFAE00" font-size="32" font-weight="bold" text-anchor="middle">YOUR AI OS</text>
-  <text x="640" y="222" fill="#F2F2F2" font-size="20" text-anchor="middle">context  &#183;  11 skills  &#183;  9 agents</text>
-  <text x="640" y="249" fill="#8A8A8A" font-size="16" text-anchor="middle">installed to ~/.claude</text>
-
-  <!-- bus connector -->
-  <line x1="640" y1="266" x2="640" y2="300" stroke="#5E5E5E" stroke-width="2.5"/>
-  <line x1="350" y1="300" x2="930" y2="300" stroke="#5E5E5E" stroke-width="2.5"/>
-  <line x1="350" y1="300" x2="350" y2="338" stroke="#5E5E5E" stroke-width="2.5"/>
-  <line x1="930" y1="300" x2="930" y2="338" stroke="#5E5E5E" stroke-width="2.5"/>
-  <polygon points="350,346 342,332 358,332" fill="#5E5E5E"/>
-  <polygon points="930,346 922,332 938,332" fill="#5E5E5E"/>
-
-  <!-- LEFT panel: Cowork (white/gray = the everyday baseline) -->
-  <rect x="64" y="346" width="572" height="476" fill="#141414" stroke="#2C2C2C" stroke-width="2"/>
-  <rect x="64" y="346" width="9" height="476" fill="#C9C9C9"/>
-  <text x="104" y="398" fill="#F2F2F2" font-size="26" font-weight="bold">COWORK</text>
-  <text x="300" y="398" fill="#8A8A8A" font-size="17">everyday &#183; zero setup</text>
-  <line x1="104" y1="416" x2="600" y2="416" stroke="#2C2C2C" stroke-width="1.5"/>
-
-  <text x="104" y="468" fill="#F2F2F2" font-size="19">Your context loads automatically</text>
-  <text x="104" y="520" fill="#FFFFFF" font-size="19" font-weight="bold">8 skills work here:</text>
-  <text x="104" y="558" fill="#CFCFCF" font-size="18">aim-coach &#183; daily-brief &#183; meeting-prep</text>
-  <text x="104" y="592" fill="#CFCFCF" font-size="18">humanize &#183; internal-comms</text>
-  <text x="104" y="626" fill="#CFCFCF" font-size="18">docx &#183; pdf &#183; pptx</text>
-  <text x="104" y="660" fill="#CFCFCF" font-size="18">business-coach &#183; stress-test</text>
-  <text x="104" y="720" fill="#777777" font-size="18">custom agents &#8212; not available here</text>
-
-  <!-- RIGHT panel: Code (gold = the upgrade) -->
-  <rect x="644" y="346" width="572" height="476" fill="#141414" stroke="#4A3A0C" stroke-width="2"/>
-  <rect x="1207" y="346" width="9" height="476" fill="#FFAE00"/>
-  <text x="684" y="398" fill="#FFAE00" font-size="26" font-weight="bold">CODE TAB / CLI</text>
-  <text x="960" y="398" fill="#8A8A8A" font-size="17">full power</text>
-  <line x1="684" y1="416" x2="1180" y2="416" stroke="#4A3A0C" stroke-width="1.5"/>
-
-  <text x="684" y="468" fill="#F2F2F2" font-size="19">Everything Cowork has, plus:</text>
-  <text x="684" y="520" fill="#CFCFCF" font-size="18"><tspan fill="#FFAE00" font-weight="bold">deep-research</tspan> &#8212; 4-agent research team</text>
-  <text x="684" y="558" fill="#CFCFCF" font-size="18"><tspan fill="#FFAE00" font-weight="bold">decision-council</tspan> &#8212; CMO/CFO/COO/GC board</text>
-  <text x="684" y="690" fill="#FFAE00" font-size="18">the real multi-agent power</text>
-
-  <!-- footer -->
-  <text x="640" y="858" fill="#8A8A8A" font-size="17" text-anchor="middle">One install.  Two surfaces.  Code is the upgrade.</text>
-  <text x="640" y="888" fill="#FFAE00" font-size="18" font-weight="bold" text-anchor="middle">riftlab.ai</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" font-family="ui-monospace, 'Geist Mono', 'SF Mono', Menlo, monospace">
+  <rect x="0" y="0" width="1280" height="780" fill="#0B0B0B"/>
+  <text x="640" y="62" fill="#FFAE00" font-size="30" font-weight="bold" text-anchor="middle">RIFTLAB PERSONAL AI OS</text>
+  <text x="640" y="94" fill="#8A8A8A" font-size="17" text-anchor="middle">an AI operating system for business leaders and founders</text>
+  <rect x="340" y="128" width="600" height="128" fill="#151515" stroke="#FFAE00" stroke-width="3"/>
+  <text x="640" y="170" fill="#FFAE00" font-size="26" font-weight="bold" text-anchor="middle">YOUR CONTEXT</text>
+  <text x="640" y="204" fill="#F2F2F2" font-size="18" text-anchor="middle">account instructions  &#183;  home folder  &#183;  memory</text>
+  <text x="640" y="236" fill="#8A8A8A" font-size="16" text-anchor="middle">set up once with /setup-my-context</text>
+  <line x1="640" y1="256" x2="640" y2="296" stroke="#5E5E5E" stroke-width="2.5"/>
+  <line x1="156" y1="296" x2="1124" y2="296" stroke="#5E5E5E" stroke-width="2.5"/>
+  <line x1="156" y1="296" x2="156" y2="326" stroke="#5E5E5E" stroke-width="2.5"/>
+  <polygon points="156,334 149,321 163,321" fill="#5E5E5E"/>
+  <line x1="398" y1="296" x2="398" y2="326" stroke="#5E5E5E" stroke-width="2.5"/>
+  <polygon points="398,334 391,321 405,321" fill="#5E5E5E"/>
+  <line x1="640" y1="296" x2="640" y2="326" stroke="#5E5E5E" stroke-width="2.5"/>
+  <polygon points="640,334 633,321 647,321" fill="#5E5E5E"/>
+  <line x1="882" y1="296" x2="882" y2="326" stroke="#5E5E5E" stroke-width="2.5"/>
+  <polygon points="882,334 875,321 889,321" fill="#5E5E5E"/>
+  <line x1="1124" y1="296" x2="1124" y2="326" stroke="#5E5E5E" stroke-width="2.5"/>
+  <polygon points="1124,334 1117,321 1131,321" fill="#5E5E5E"/>
+  <rect x="40" y="334" width="232" height="300" fill="#141414" stroke="#2C2C2C" stroke-width="2"/>
+  <rect x="40" y="334" width="232" height="6" fill="#FFAE00"/>
+  <text x="58" y="384" fill="#F2F2F2" font-size="19" font-weight="bold">SET UP</text>
+  <text x="58" y="410" fill="#F2F2F2" font-size="19" font-weight="bold">YOUR AI OS</text>
+  <line x1="58" y1="430" x2="254" y2="430" stroke="#2C2C2C" stroke-width="1.5"/>
+  <text x="58" y="472" fill="#CFCFCF" font-size="16">/setup-my-context</text>
+  <text x="58" y="512" fill="#CFCFCF" font-size="16">/aim-coach</text>
+  <rect x="282" y="334" width="232" height="300" fill="#141414" stroke="#2C2C2C" stroke-width="2"/>
+  <rect x="282" y="334" width="232" height="6" fill="#FFAE00"/>
+  <text x="300" y="384" fill="#F2F2F2" font-size="19" font-weight="bold">RUN</text>
+  <text x="300" y="410" fill="#F2F2F2" font-size="19" font-weight="bold">YOUR DAY</text>
+  <line x1="300" y1="430" x2="496" y2="430" stroke="#2C2C2C" stroke-width="1.5"/>
+  <text x="300" y="472" fill="#CFCFCF" font-size="16">/daily-brief</text>
+  <text x="300" y="512" fill="#CFCFCF" font-size="16">/meeting-prep</text>
+  <text x="300" y="552" fill="#CFCFCF" font-size="16">/humanize</text>
+  <rect x="524" y="334" width="232" height="300" fill="#141414" stroke="#2C2C2C" stroke-width="2"/>
+  <rect x="524" y="334" width="232" height="6" fill="#FFAE00"/>
+  <text x="542" y="384" fill="#F2F2F2" font-size="19" font-weight="bold">HAND WORK</text>
+  <text x="542" y="410" fill="#F2F2F2" font-size="19" font-weight="bold">TO AI</text>
+  <line x1="542" y1="430" x2="738" y2="430" stroke="#2C2C2C" stroke-width="1.5"/>
+  <text x="542" y="472" fill="#CFCFCF" font-size="16">/map-my-work</text>
+  <text x="542" y="512" fill="#CFCFCF" font-size="16">/break-down-workflow</text>
+  <rect x="766" y="334" width="232" height="300" fill="#141414" stroke="#2C2C2C" stroke-width="2"/>
+  <rect x="766" y="334" width="232" height="6" fill="#FFAE00"/>
+  <text x="784" y="384" fill="#F2F2F2" font-size="19" font-weight="bold">THINK</text>
+  <text x="784" y="410" fill="#F2F2F2" font-size="19" font-weight="bold">AND DECIDE</text>
+  <line x1="784" y1="430" x2="980" y2="430" stroke="#2C2C2C" stroke-width="1.5"/>
+  <text x="784" y="472" fill="#CFCFCF" font-size="16">/deep-research</text>
+  <text x="784" y="494" fill="#FFAE00" font-size="13">&#9670; agent team</text>
+  <text x="784" y="530" fill="#CFCFCF" font-size="16">/decision-council</text>
+  <text x="784" y="552" fill="#FFAE00" font-size="13">&#9670; agent team</text>
+  <text x="784" y="588" fill="#CFCFCF" font-size="16">/stress-test</text>
+  <rect x="1008" y="334" width="232" height="300" fill="#141414" stroke="#2C2C2C" stroke-width="2"/>
+  <rect x="1008" y="334" width="232" height="6" fill="#FFAE00"/>
+  <text x="1026" y="384" fill="#F2F2F2" font-size="19" font-weight="bold">BUILD A</text>
+  <text x="1026" y="410" fill="#F2F2F2" font-size="19" font-weight="bold">BUSINESS</text>
+  <line x1="1026" y1="430" x2="1222" y2="430" stroke="#2C2C2C" stroke-width="1.5"/>
+  <text x="1026" y="472" fill="#CFCFCF" font-size="16">/business-coach</text>
+  <text x="640" y="690" fill="#8A8A8A" font-size="16" text-anchor="middle"><tspan fill="#FFAE00">&#9670; agent team</tspan>: runs a team of agents. Run these in Claude Code. Everything else runs in the Claude app too.</text>
+  <text x="640" y="740" fill="#FFAE00" font-size="18" font-weight="bold" text-anchor="middle">riftlab.ai</text>
 </svg>
