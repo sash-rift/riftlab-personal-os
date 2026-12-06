@@ -4,7 +4,7 @@ The RiftLab AI OS is no longer installed by running this file. It installs throu
 
 If you were told to "follow setup.md," do these two steps instead:
 
-1. **Install the plugin.** See [README.md](README.md) for the marketplace steps (Claude Desktop / Cowork and Claude Code). This adds the skills and agents.
-2. **Set up your context.** Run the `/setup-my-context` skill (or say "help me set up my context") to write your identity files (CLAUDE.md, voice, rules) into a folder you own.
+1. **Install the plugin.** See [README.md](README.md) for the steps in the Claude desktop app and in Claude Code. This adds the skills and the agents behind them.
+2. **Set up your context.** Run the `/setup-my-context` skill (or say "help me set up my context"). It interviews you, gives you instructions to paste into your Claude account settings, and sets up a home folder for your work.
 
-Why the change: the plugin system installs and updates the skills and agents for you, so the old copy-everything recipe is no longer needed.
+Why the change: the plugin system installs and updates the skills for you, so the old copy-everything recipe is no longer needed.
