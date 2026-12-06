@@ -24,6 +24,7 @@ Type `/` to run a skill, or describe what you want and Claude reaches for the ri
 **Hand work to AI**
 - `/map-my-work`: finds the repeating tasks in your work, ranks them by time, and picks the first one to build
 - `/break-down-workflow`: turns one task into a plan Claude can follow, tests it on a real case, then builds it as a skill
+- `/eval-coach`: coaches you through checking a skill or Project: you call each output Pass or Fail, it finds where the Fails cluster and proposes one fix at a time
 
 **Think and decide**
 - `/deep-research`: a team of research agents that returns verified, cited findings (runs in Claude Code)

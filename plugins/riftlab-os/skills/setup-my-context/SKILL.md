@@ -162,6 +162,6 @@ Brief them in a few short sections, in plain words:
   - Update `about-me/current-focus.md` whenever your priorities change. That's the file you'll touch most.
   - To change your instructions, edit `settings/instructions-for-claude.md`, then paste it into Settings again. The app doesn't read the folder to refresh them.
   - Once a month, open Settings > Your Claude and click Manage next to Your memory. Fix or delete anything Claude got wrong.
-- **Your skills.** Already in the `/` menu, installed by the plugin: `/aim-coach`, `/daily-brief`, `/meeting-prep`, `/humanize`, `/business-coach`, `/stress-test`, `/map-my-work`, `/break-down-workflow`, `/deep-research` and `/decision-council`. Suggest starting with `/aim-coach` on any prompt, or `/humanize` on any draft that reads as AI-written.
+- **Your skills.** Already in the `/` menu, installed by the plugin: `/aim-coach`, `/daily-brief`, `/meeting-prep`, `/humanize`, `/business-coach`, `/stress-test`, `/map-my-work`, `/break-down-workflow`, `/eval-coach`, `/deep-research` and `/decision-council`. Suggest starting with `/aim-coach` on any prompt, or `/humanize` on any draft that reads as AI-written.
 
 End with a single line on what to do next. No congratulations padding, and no "Great answer!" along the way.

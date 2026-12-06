@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "riftlab-os",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "source": "./plugins/riftlab-os",
       "description": "RiftLab AI OS, an AI operating system for business leaders and founders: a set of skills, two of which run agent teams. Personalize it with a short identity interview after installing."
     }

@@ -2,11 +2,11 @@
 
 The RiftLab AI OS, as a Claude plugin: a set of skills that help business leaders, founders, and anyone building their own business set up an AI operating system for their work.
 
-Installs eleven skills and the agents behind two of them:
+Installs twelve skills and the agents behind two of them:
 
 - **Set up your AI OS:** `/setup-my-context`, `/aim-coach`
 - **Run your day:** `/daily-brief`, `/meeting-prep`, `/humanize`
-- **Hand work to AI:** `/map-my-work`, `/break-down-workflow`
+- **Hand work to AI:** `/map-my-work`, `/break-down-workflow`, `/eval-coach`
 - **Think and decide:** `/deep-research`, `/decision-council` (both run a team of agents; run them in Claude Code), `/stress-test`
 - **Build a business:** `/business-coach`
 
