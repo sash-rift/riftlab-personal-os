@@ -8,9 +8,9 @@
   "plugins": [
     {
       "name": "riftlab-os",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "source": "./plugins/riftlab-os",
-      "description": "Personal AI OS: a set of skills and a multi-agent thinking team. Personalize it with a short identity interview after installing."
+      "description": "Personal AI OS: a set of skills, two of which run agent teams. Personalize it with a short identity interview after installing."
     }
   ]
 }

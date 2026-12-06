@@ -1,6 +1,6 @@
 # RiftLab Personal AI OS
 
-A personal AI operating system you install as a Claude plugin. It gives Claude a set of skills and a team of thinking agents. A one-time `/setup-my-context` skill then sets up your identity files so every session knows who you are.
+A personal AI operating system you install as a Claude plugin. It gives Claude a set of skills, two of which run a team of agents. A one-time `/setup-my-context` skill then sets up your identity files so every session knows who you are.
 
 Built for the AI Orchestration for Non-technical operators course at RiftLab.
 
@@ -14,13 +14,15 @@ Built for the AI Orchestration for Non-technical operators course at RiftLab.
 - `/daily-brief`: a morning brief shaped to your role and priorities
 - `/meeting-prep`: a strategic brief for any upcoming meeting
 - `/humanize`: rewrite AI-sounding text to match your voice
+- `/business-coach`: a coach for starting or growing a business, one question at a time, with notes that carry over between sessions
+- `/stress-test`: test a decision with real stakes before you commit, in nine steps, ending with a plan, checkpoints, and a date to decide
 - `/deep-research`: a four-agent research team that returns verified, cited findings
 - `/decision-council`: a board of advisors that pressure-tests a real decision and hands back one recommendation
 - `/setup-my-context`: run once after installing to interview you and write your identity files
 - `/map-my-work`: find the repeating tasks in your work, rank them by time, and pick the first one to build
 - `/break-down-workflow`: turn one task into a plan Claude can follow, test it on a real case, then build it as a skill
 
-**Agents** that power the work: three thinking partners (researcher, critical-thinker, coach) for direct `@`-mention, plus the two skill teams (oracle, hermes, athena, scribe behind `/deep-research`; CMO, CFO, COO, GC behind `/decision-council`).
+**Agents** that power two of the skills: oracle, hermes, athena, and scribe behind `/deep-research`; CMO, CFO, COO, GC, and a challenger behind `/decision-council`.
 
 ## Install
 
@@ -51,7 +53,7 @@ The plugin gives Claude capabilities. This step gives Claude *you*. After instal
 
 ## Where things run
 
-The four light skills (`/aim-coach`, `/daily-brief`, `/meeting-prep`, `/humanize`) run everywhere, including Cowork. `/deep-research` and `/decision-council` run a live agent team. Use the Code tab or the CLI for those two.
+The everyday skills (`/aim-coach`, `/daily-brief`, `/meeting-prep`, `/humanize`, `/business-coach`, `/stress-test`) run everywhere, including Cowork. `/deep-research` and `/decision-council` run a live agent team. Use the Code tab or the CLI for those two.
 
 ## License
 
