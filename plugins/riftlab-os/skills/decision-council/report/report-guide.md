@@ -55,13 +55,14 @@ Fixed order. Sections without data are left out automatically.
 | Title band | `question`, `headline`, `owner_decision`, `flow` | The question in the owner's words. `headline` is one sentence: the recommendation. |
 | Summary | `summary` | 1 to 2 paragraphs, up to 3 action boxes, confidence. |
 | Background | `background` | Why the question came up, what is known, what success looks like. |
+| What we asked you | `intake`, `lean_note` | The intake questions that framed the decision: each question, the choices offered, the owner's answer. Questions about running the council (folders, retries) go in `run_notes` instead. |
 | Options | `options` | Every option the brief listed, one plain sentence each, in brief order. |
 | Advisors | `advisors`, `agreement`, `independence` | Vote bar is drawn from each advisor's `option`. |
 | The challenge | `challenge` | Only when the challenger was convened. |
 | Recommendation | `recommendation`, `corrections` | What to do under each outcome, and why. |
 | Risks | `risks`, `changes` | Risk and response; what would change the recommendation. |
 | Next steps | `next_steps`, `revisit` | Who, what, by when. |
-| Appendix | `intake`, `lean_note`, `run_notes` + the record files | Built automatically from the folder. |
+| Appendix | `run_notes` + the record files | The brief, every prompt and every memo, word for word. |
 
 ### How independent was the agreement?
 

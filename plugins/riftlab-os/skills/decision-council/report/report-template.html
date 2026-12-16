@@ -174,7 +174,7 @@ ${steps.length ? '<div class="flow" aria-label="How the council reached its reco
 
 // Nav
 const links = council
-  ? [['summary','Summary'],['background','Background'],['options','Options'],['advisors','Advisors'],...(d.challenge ? [['challenge','The challenge']] : []),['recommendation','Recommendation'],['risks','Risks'],['next','Next steps'],['appendix','Appendix']]
+  ? [['summary','Summary'],['background','Background'],...(d.intake?.length ? [['asked','What we asked you']] : []),['options','Options'],['advisors','Advisors'],...(d.challenge ? [['challenge','The challenge']] : []),['recommendation','Recommendation'],['risks','Risks'],['next','Next steps'],['appendix','Appendix']]
   : [];
 if (links.length) h += '<nav class="scroll" aria-label="Report sections">' + links.map(l => `<a href="#${l[0]}">${E(l[1])}</a>`).join('') + '</nav>';
 
@@ -190,6 +190,10 @@ if (!council) {
 } else {
   // Background
   h += sec('background', 'Background', '', (d.background || []).map(b => `<p class="sub">${E(b.heading)}</p>${paras(b.paragraphs)}${ul(b.bullets)}`).join(''));
+  // Intake: the questions that framed the decision, visible in the body
+  if (d.intake?.length) h += sec('asked', 'What we asked you', d.intake_lead || 'Before the advisors saw anything, these answers set the scope of the decision.',
+    `<div class="qs">` + d.intake.map(q => `<div class="q"><p class="qt">${E(q.question)}</p>${q.options?.length ? '<ul class="chips">' + q.options.map(o => `<li class="${o === q.answer ? 'on' : ''}">${E(o)}</li>`).join('') + '</ul>' : ''}<p class="ans"><b>Your answer:</b> ${E(q.answer)}</p></div>`).join('') +
+    `</div>${d.lean_note ? '<p>' + E(d.lean_note) + '</p>' : ''}`);
   // Options
   h += sec('options', 'The options considered', '', opts.map(o => `<div class="opt"><span class="id">${E(o.id)}</span><div><b>${E(o.name)}.</b><p>${E(o.detail)}</p></div></div>`).join(''));
   // Advisors
@@ -231,9 +235,6 @@ if (d.next_steps?.length || d.revisit) h += sec('next', 'Next steps', '',
 
 // Appendix: the record, word for word
 let ap = '';
-if (d.intake?.length) ap += `<details><summary>Questions asked of the owner, and the answers</summary><div class="qs">` +
-  d.intake.map(q => `<div class="q"><p class="qt">${E(q.question)}</p>${q.options?.length ? '<ul class="chips">' + q.options.map(o => `<li class="${o === q.answer ? 'on' : ''}">${E(o)}</li>`).join('') + '</ul>' : ''}<p class="ans"><b>Answer:</b> ${E(q.answer)}</p></div>`).join('') +
-  `</div>${d.lean_note ? '<p>' + E(d.lean_note) + '</p>' : ''}</details>`;
 if (raw('md-brief')) ap += `<details><summary>The brief the advisors received</summary><div class="md">${mdHTML(raw('md-brief'))}</div></details>`;
 const seats = advisors.map(a => [a.seat, a.name]).concat(d.challenge ? [['challenger', 'Challenger']] : []);
 for (const [seat, name] of seats) {
