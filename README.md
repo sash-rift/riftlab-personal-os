@@ -28,7 +28,7 @@ Type `/` to run a skill, or describe what you want and Claude reaches for the ri
 
 **Think and decide**
 - `/deep-research`: a team of research agents that returns verified, cited findings (runs in Claude Code)
-- `/decision-council`: a board of advisors, one each for money, marketing, operations, and legal risk, that weighs a real decision and hands back one recommendation (runs in Claude Code)
+- `/decision-council`: a board of advisors, one each for money, marketing, operations, and legal risk, that weighs a real decision and hands back one recommendation in a plain-language report, with every prompt and advisor memo attached (runs in Claude Code)
 - `/stress-test`: tests a decision with real stakes before you commit, in nine steps, ending with a plan, checkpoints, and a date to decide
 
 **Build a business**

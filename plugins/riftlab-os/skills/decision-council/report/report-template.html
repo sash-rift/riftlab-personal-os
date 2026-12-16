@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision council report</title>
+<meta name="claude:search" content="A plain-language decision council report. It opens with the question, the recommended answer and the owner's decision, then gives the summary and next steps, background, options, what each advisor said, the challenge, risks, and an appendix with the questions asked, the brief, the prompts and the full advisor memos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontcss" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Theme. Swap these values for your own brand, or set "theme" in report-data.json. */
+:root{
+  --bg:#ffffff;--ink:#141414;--mut:#57544e;--sf:#ffffff;--sf2:#f1f1ef;--rule:#dcdcd8;
+  --accent:#2e6f8e;--accent-ink:#ffffff;--accent-text:#1f5873;
+  --hero-bg:#141414;--hero-ink:#f5f5f3;--hero-mut:#b4b4ae;--hero-card:#222222;--hero-rule:#3a3a3a;
+  --font-display:Inter,system-ui,sans-serif;--font-body:Inter,system-ui,sans-serif;--display-weight:800;--display-stretch:100%;
+}
+:root[data-theme=dark]{--bg:#111214;--ink:#e9e8e4;--mut:#a9a7a1;--sf:#18191c;--sf2:#202125;--rule:#303237;--accent-text:#7fb6d1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111214;--ink:#e9e8e4;--mut:#a9a7a1;--sf:#18191c;--sf2:#202125;--rule:#303237;--accent-text:#7fb6d1}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-body);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);font-stretch:var(--display-stretch);line-height:1.08;margin:0}
+h1{font-weight:var(--display-weight);font-size:clamp(32px,5vw,50px);max-width:24ch}
+h2{font-weight:var(--display-weight);font-size:clamp(24px,3.2vw,34px);margin-bottom:18px}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--accent);margin-top:12px}
+h3{font-weight:700;font-size:20px}
+p,li{max-width:70ch}
+.hero{background:var(--hero-bg);color:var(--hero-ink)}
+.meta{color:var(--hero-mut);margin:0 0 16px;font-size:15px}
+.call{font-family:var(--font-display);font-stretch:var(--display-stretch);font-weight:var(--display-weight);font-size:clamp(20px,2.4vw,27px);line-height:1.2;color:var(--hero-ink);margin:18px 0 0;max-width:40ch}
+.call b{color:var(--accent)}
+.status{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;font-size:15px;color:var(--hero-mut)}
+.status span{background:var(--hero-card);border:1px solid var(--hero-rule);color:var(--hero-ink);border-radius:999px;padding:4px 12px;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:clamp(26px,4vw,44px)}
+.st{background:var(--hero-card);border:1px solid var(--hero-rule);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.st b{font-family:var(--font-display);font-size:16px;color:var(--hero-ink)}
+.st span{color:var(--hero-mut);font-size:14px;line-height:1.45}
+.st.final{background:var(--accent);border-color:var(--accent)}.st.final b,.st.final span{color:var(--accent-ink)}
+nav.scroll{display:flex;gap:4px;white-space:nowrap;overflow-x:auto;background:var(--sf2);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:var(--sf);outline:2px solid var(--accent)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section+section{border-top:1px solid var(--rule)}
+.lead{color:var(--mut);margin:-6px 0 22px}
+.sub{font-weight:700;margin:18px 0 4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:8px 0 20px}
+.box{background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.box h3{margin-bottom:8px}.box p{margin:0}
+.when{margin-top:10px!important;font-weight:600;color:var(--accent-text)}
+.outs{display:grid;margin:8px 0 0}
+.out{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule)}
+.out b{color:var(--accent-text)}
+.opt{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:start;margin-bottom:12px}
+.opt .id{font-family:var(--font-display);font-stretch:var(--display-stretch);font-weight:var(--display-weight);font-size:22px;background:var(--sf2);border-radius:8px;text-align:center;padding:4px 0}
+.opt p{margin:4px 0 0}
+.tally{display:grid;gap:8px;margin:6px 0 22px}
+.row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:12px;align-items:center}
+.bar{background:var(--sf2);border-radius:6px;height:30px;overflow:hidden}
+.bar i{display:flex;align-items:center;height:100%;background:var(--accent);color:var(--accent-ink);font-style:normal;font-weight:700;font-size:14px;padding-left:10px;white-space:nowrap}
+.bar i.z{padding:0}
+.advs{display:grid;gap:16px}
+.adv{background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:clamp(16px,2.5vw,26px)}
+.looks{color:var(--mut);margin:4px 0 0;font-size:15px}
+.rec{margin:14px 0 0;padding:10px 14px;background:var(--sf2);border-left:4px solid var(--accent);border-radius:4px}
+table{border-collapse:collapse;width:100%;background:var(--sf);border:1px solid var(--rule)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--sf2);font-size:15px}
+.note{border-left:4px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;color:var(--accent-text)}
+summary:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+pre{overflow-x:auto;background:var(--sf2);border-radius:8px;padding:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.md{max-width:76ch;font-size:16px}.md h1{font-size:24px;margin-top:8px}.md h2{font-size:21px;margin-top:24px}.md h2::after{width:36px;height:3px}.md h3{font-size:17px;margin-top:18px}
+.md table{width:auto}.md td,.md th{border:1px solid var(--rule);padding:6px 8px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-bottom:12px}
+.q{background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.qt{font-weight:600;margin:0 0 10px}
+.chips{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:4px 10px;color:var(--mut)}
+.chips li.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.ans{margin:0;font-size:15px}
+@media(max-width:600px){.out,.row{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px)}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
+</style></head><body>
+<div id="app"><p class="band">Loading the report…</p></div>
+<!--RECORD-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+{
+const PRESETS = {
+  neutral: {},
+  riftlab: {
+    '--bg':'#F4F2ED','--ink':'#141414','--sf':'#ffffff','--sf2':'#EAE7E0','--rule':'#d9d5cc','--mut':'#57544e',
+    '--accent':'#F59E0B','--accent-ink':'#0F1012','--accent-text':'#8a5300',
+    '--hero-bg':'#0F1012','--hero-ink':'#F4F2ED','--hero-mut':'#A8A59E','--hero-card':'#1B1C20','--hero-rule':'#34363B',
+    '--font-display':'Archivo,Inter,sans-serif','--display-weight':'900','--display-stretch':'125%',
+    _font:'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Inter:wght@400;500;600;700&display=swap',
+    _dark:{'--bg':'#0F1012','--ink':'#E9E6DF','--mut':'#A8A59E','--sf':'#16171A','--sf2':'#1B1C20','--rule':'#2b2d31','--accent-text':'#F5B544'}
+  }
+};
+const $ = id => document.getElementById(id);
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const raw = id => { const n = $(id); return n ? n.textContent.replace(/<\\\/script/g,'</script').trim() : ''; };
+const mdHTML = t => (window.marked && window.DOMPurify) ? DOMPurify.sanitize(marked.parse(t)) : '<pre>' + E(t) + '</pre>';
+const ul = a => a && a.length ? '<ul>' + a.map(x => '<li>' + E(x) + '</li>').join('') + '</ul>' : '';
+const paras = a => (a || []).map(x => '<p>' + E(x) + '</p>').join('');
+const sec = (id, title, lead, body) => `<section class="band" id="${id}"><div class="wrap"><h2>${E(title)}</h2>${lead ? `<p class="lead">${E(lead)}</p>` : ''}${body}</div></section>`;
+
+let d;
+try { d = JSON.parse(raw('report-data')); }
+catch (e) { $('app').innerHTML = '<p class="band">The report data could not be read: ' + E(e.message) + '</p>'; throw e; }
+
+// Theme
+const th = d.theme || {}; const pre = PRESETS[th.preset] || {};
+const root = document.documentElement.style;
+// Preset tokens go in a stylesheet so the dark theme can still override them.
+const toCss = o => Object.entries(o || {}).filter(([k]) => !k.startsWith('_')).map(([k, v]) => (k.startsWith('--') ? k : '--' + k) + ':' + v).join(';');
+const light = toCss(pre), dark = toCss(pre._dark);
+const ts = document.createElement('style');
+ts.textContent = `html:root{${light}}` + (dark ? `:root[data-theme=dark]{${dark}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){${dark}}}` : '');
+document.head.appendChild(ts);
+// Owner overrides apply to both themes.
+for (const [k, v] of Object.entries(th.tokens || {})) root.setProperty(k.startsWith('--') ? k : '--' + k, v);
+if (pre._font || th.font_url) $('fontcss').href = th.font_url || pre._font;
+if (d.question) document.title = d.title || d.question;
+
+const council = d.mode !== 'no-council';
+const advisors = d.advisors || [];
+const opts = d.options || [];
+const od = d.owner_decision || { status: 'pending' };
+const statusText = { pending: 'Pending', accepted: 'Accepted', changed: 'Changed by owner' }[od.status] || E(od.status);
+
+// Hero
+const steps = council ? [
+  ['Questions', d.flow?.intake || 'The owner answered the intake questions.'],
+  ['Brief', d.flow?.brief || 'One shared fact sheet, with the options laid out neutrally.'],
+  [`${advisors.length} advisors`, d.flow?.board || 'Each worked alone, through one lens.'],
+  ...(d.challenge ? [['Challenger', d.flow?.challenge || 'Tested the agreement.']] : []),
+  ['Answer', d.flow?.recommendation || d.headline || '']
+] : [];
+let h = `<header class="hero band"><div class="wrap">
+<p class="meta">${E(council ? 'Decision council report' : 'Decision council: no council needed')} · ${E(d.date)} · ${E(d.prepared_by || '')}${d.owner ? ' · Owner: ' + E(d.owner) : ''}</p>
+<h1>${E(d.question)}</h1>
+<p class="call"><b>Recommended:</b> ${E(d.headline)}</p>
+<p class="status">Owner’s decision <span>${statusText}</span>${od.date ? ' ' + E(od.date) : ''}${od.choice ? ' · ' + E(od.choice) : ''}</p>
+${steps.length ? '<div class="flow" aria-label="How the council reached its recommendation">' + steps.map((s, i) => `<div class="st${i === steps.length - 1 ? ' final' : ''}"><b>${i + 1}. ${E(s[0])}</b><span>${E(s[1])}</span></div>`).join('') + '</div>' : ''}
+</div></header>`;
+
+// Nav
+const links = council
+  ? [['summary','Summary'],['background','Background'],['options','Options'],['advisors','Advisors'],...(d.challenge ? [['challenge','The challenge']] : []),['recommendation','Recommendation'],['risks','Risks'],['next','Next steps'],['appendix','Appendix']]
+  : [];
+if (links.length) h += '<nav class="scroll" aria-label="Report sections">' + links.map(l => `<a href="#${l[0]}">${E(l[1])}</a>`).join('') + '</nav>';
+
+// Summary
+const s = d.summary || {};
+h += sec('summary', 'Summary', '', paras(s.paragraphs) +
+  (s.actions?.length ? '<div class="two">' + s.actions.map(a => `<div class="box"><h3>${E(a.title)}</h3><p>${E(a.detail)}</p>${a.when ? `<p class="when">${E(a.when)}</p>` : ''}</div>`).join('') + '</div>' : '') +
+  paras(s.after) +
+  (s.confidence ? `<p><b>Confidence: ${E(s.confidence.level)}.</b> ${E(s.confidence.reason)}</p>` : ''));
+
+if (!council) {
+  h += sec('gate', 'Why no council was needed', '', paras(d.gate?.why));
+} else {
+  // Background
+  h += sec('background', 'Background', '', (d.background || []).map(b => `<p class="sub">${E(b.heading)}</p>${paras(b.paragraphs)}${ul(b.bullets)}`).join(''));
+  // Options
+  h += sec('options', 'The options considered', '', opts.map(o => `<div class="opt"><span class="id">${E(o.id)}</span><div><b>${E(o.name)}.</b><p>${E(o.detail)}</p></div></div>`).join(''));
+  // Advisors
+  const n = advisors.length || 1;
+  const tally = opts.map(o => { const c = advisors.filter(a => a.option === o.id).length; return `<div class="row"><b>${E(o.id)} · ${E(o.name)}</b><div class="bar"><i class="${c ? '' : 'z'}" style="width:${c / n * 100}%">${c ? c + ' of ' + advisors.length : ''}</i></div></div>`; }).join('');
+  h += sec('advisors', 'What the advisors said', d.advisors_lead || `${advisors.length} AI advisors, each looking through one lens. None could see the others’ answers.`,
+    `<div class="tally" aria-label="Recommendations by option">${tally}</div><div class="advs">` +
+    advisors.map(a => `<article class="adv"><header><h3>${E(a.name)}</h3><p class="looks">Looks at: ${E(a.looks_at)}</p></header>
+<p class="rec"><b>Recommended:</b> ${E(a.recommendation)}</p>
+<p class="sub">Why</p>${ul(a.reasons)}
+${a.conditions?.items?.length ? `<p class="sub">${E(a.conditions.title)}</p>${ul(a.conditions.items)}` : ''}
+${a.change_mind ? `<p class="sub">What would change its mind</p><p>${E(a.change_mind)}</p>` : ''}</article>`).join('') + '</div>' +
+    (d.agreement ? `<p class="sub">Where they agreed and where they differed</p>${paras([].concat(d.agreement))}` : '') +
+    (d.independence ? `<p class="sub">How independent was the agreement?</p>${paras([].concat(d.independence))}` : ''));
+  // Challenge
+  if (d.challenge) {
+    const c = d.challenge;
+    h += sec('challenge', 'The challenge', 'When the advisors agree, a challenger tries to break the agreement and find what they all missed.',
+      '<p class="sub">What it found</p><ul>' + (c.found || []).map(f => `<li><b>${E(f.title)}</b> ${E(f.detail)}</li>`).join('') + '</ul>' +
+      (c.blind_spot ? `<p class="sub">What no advisor saw</p>${paras([].concat(c.blind_spot))}` : '') +
+      (c.result ? `<p class="sub">Result</p><p>${E(c.result)}</p>` : ''));
+  }
+  // Recommendation
+  const r = d.recommendation || {};
+  h += sec('recommendation', 'The recommendation', '', paras(r.intro) +
+    (r.paths?.length ? '<div class="outs">' + r.paths.map(p => `<div class="out"><b>${E(p.if)}</b><span>${E(p.then)}</span></div>`).join('') + '</div>' : '') +
+    (r.why?.length ? '<p class="sub">Why this path</p><ul>' + r.why.map(w => `<li><b>${E(w.title)}</b> ${E(w.detail)}</li>`).join('') + '</ul>' : '') +
+    (d.corrections || []).map(c => `<p class="note"><b>Correction made during the review: ${E(c.what)}.</b> ${E(c.detail)}</p>`).join(''));
+  // Risks
+  h += sec('risks', 'Risks and how to handle them', '',
+    (d.risks?.length ? '<table class="stack"><thead><tr><th>Risk</th><th>How to handle it</th></tr></thead><tbody>' + d.risks.map(x => `<tr><td>${E(x.risk)}</td><td>${E(x.response)}</td></tr>`).join('') + '</tbody></table>' : '') +
+    (d.changes?.length ? '<p class="sub">What would change the recommendation</p><div class="outs">' + d.changes.map(c => `<div class="out"><b>${E(c.toward)}</b><span>${E(c.if)}</span></div>`).join('') + '</div>' : ''));
+}
+// Next steps
+if (d.next_steps?.length || d.revisit) h += sec('next', 'Next steps', '',
+  (d.next_steps?.length ? '<table class="stack"><thead><tr><th>Who</th><th>What</th><th>By when</th></tr></thead><tbody>' + d.next_steps.map(n => `<tr><td>${E(n.who)}</td><td>${E(n.what)}</td><td>${E(n.when)}</td></tr>`).join('') + '</tbody></table>' : '') +
+  (d.revisit ? `<p>${E(d.revisit)}</p>` : '') +
+  (od.note ? `<p class="note"><b>Owner’s note.</b> ${E(od.note)}</p>` : ''));
+
+// Appendix: the record, word for word
+let ap = '';
+if (d.intake?.length) ap += `<details><summary>Questions asked of the owner, and the answers</summary><div class="qs">` +
+  d.intake.map(q => `<div class="q"><p class="qt">${E(q.question)}</p>${q.options?.length ? '<ul class="chips">' + q.options.map(o => `<li class="${o === q.answer ? 'on' : ''}">${E(o)}</li>`).join('') + '</ul>' : ''}<p class="ans"><b>Answer:</b> ${E(q.answer)}</p></div>`).join('') +
+  `</div>${d.lean_note ? '<p>' + E(d.lean_note) + '</p>' : ''}</details>`;
+if (raw('md-brief')) ap += `<details><summary>The brief the advisors received</summary><div class="md">${mdHTML(raw('md-brief'))}</div></details>`;
+const seats = advisors.map(a => [a.seat, a.name]).concat(d.challenge ? [['challenger', 'Challenger']] : []);
+for (const [seat, name] of seats) {
+  const p = raw('prompt-' + seat), m = raw('md-' + seat);
+  if (!p && !m) continue;
+  ap += `<details><summary>${E(name)}: prompt and full memo</summary>${p ? '<p class="sub">Prompt sent</p><pre>' + E(p) + '</pre>' : ''}${m ? '<p class="sub">Memo, as written</p><div class="md">' + mdHTML(m) + '</div>' : ''}</details>`;
+}
+if (d.run_notes?.length) ap += `<details><summary>Notes on the run</summary>${ul(d.run_notes)}</details>`;
+if (ap) h += sec('appendix', 'Appendix', 'The record of the run, kept word for word.', ap);
+
+$('app').innerHTML = h;
+document.querySelectorAll('.stack').forEach(t => { const hs = [...t.rows[0].cells].map(c => c.textContent); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = hs[i] || '')); });
+}
+</script>
+</body></html>

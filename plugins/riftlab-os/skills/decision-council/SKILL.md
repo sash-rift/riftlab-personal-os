@@ -61,15 +61,15 @@ path looks wrong to you, still use it and say so in your position.
 ## Orchestration Flow
 
 ```
-Phase 0     Phase 1    Phase 2    Phase 3           Phase 3.5           Phase 4       Phase 5
-Intake  →   Gate   →   Frame  →   Convene board →   Challenge       →   Synthesis →   Log + QA
-(Direct)    (Direct)   (Direct)   (Advisors ×N,     (Challenger,         (Direct,      (Direct)
+Phase 0     Phase 1    Phase 2    Phase 3           Phase 3.5           Phase 4       Phase 5      Phase 6
+Intake  →   Gate   →   Frame  →   Convene board →   Challenge       →   Synthesis →   Log + QA →   Report
+(Direct)    (Direct)   (Direct)   (Advisors ×N,     (Challenger,         (Direct,      (Direct)     (Direct)
                                    PARALLEL)         CONDITIONAL —        top-tier)
                                                      only if the board
                                                      converges)
 ```
 
-The skill (you, the orchestrator) runs Phases 0–2, 4, 5 directly. Phase 3 spawns the advisor agents; Phase 3.5 conditionally spawns the challenger.
+The skill (you, the orchestrator) runs Phases 0–2, 4, 5, 6 directly. Phase 3 spawns the advisor agents; Phase 3.5 conditionally spawns the challenger.
 
 ---
 
@@ -79,10 +79,14 @@ The skill (you, the orchestrator) runs Phases 0–2, 4, 5 directly. Phase 3 spaw
 Decisions/[slug]/
 ├── context.md                       # Phase 0
 ├── _brief.md                        # Phase 2 (handoff contract)
+├── _prompts/                        # Phase 3 / 3.5 (each prompt exactly as sent)
+│   └── cmo.md  cfo.md  coo.md  gc.md  challenger.md
 ├── _positions/                      # Phase 3 (one per seated advisor)
 │   ├── cmo.md  cfo.md  coo.md  gc.md
 │   └── challenger.md                # Phase 3.5 (only if the board converges)
-└── [YYYY-MM-DD]-[slug]-decision.md  # Phase 4 (the brief + log)
+├── [YYYY-MM-DD]-[slug]-decision.md  # Phase 4 (the brief + log)
+├── report-data.json                 # Phase 6 (what the report says)
+└── report.html                      # Phase 6 (the report the owner reads)
 ```
 
 ---
@@ -155,7 +159,7 @@ If the input is too thin to frame the decision, ask follow-ups. **Do not convene
 Convene the board only when **at least two** are true:
 multiple plausible options · meaningful stakes · real uncertainty · stakeholders may disagree · cross-functional · failure is costly or hard to reverse · the user needs a recommendation, not a summary.
 
-**If the gate fails:** produce a short, direct recommendation and stop. State plainly that the decision did not warrant a council. This restraint is the point.
+**If the gate fails:** produce a short, direct recommendation and stop. State plainly that the decision did not warrant a council. This restraint is the point. Still write the one-screen report (Phase 6, `"mode": "no-council"`), so every decision leaves the same kind of record.
 
 ### Dynamic casting
 Seat only the lenses that conflict for this decision:
@@ -210,7 +214,9 @@ If you would not be comfortable handing the same brief to an advisor briefed to 
 
 **Actor:** The seated advisor agents. **Spawn them in a single parallel batch.**
 
-**Before spawning anything, create the positions folder:** `mkdir -p Decisions/[slug]/_positions`. Advisors write, they do not scaffold, and an agent that finds no folder is an agent that guesses at one.
+**Before spawning anything, create the positions folder:** `mkdir -p Decisions/[slug]/_positions Decisions/[slug]/_prompts`. Advisors write, they do not scaffold, and an agent that finds no folder is an agent that guesses at one.
+
+**Save each prompt before you send it:** write the exact text you pass to each advisor to `Decisions/[slug]/_prompts/[seat].md`. The report's appendix shows these word for word, so the owner can see what each advisor was asked.
 
 For each seated advisor, invoke its agent by its plugin-scoped name (`riftlab-os:cmo-advisor`, `riftlab-os:cfo-advisor`, `riftlab-os:coo-advisor`, `riftlab-os:gc-advisor`) with the standard context block, **its `WRITE PATH` fully substituted with the real slug and seat**. They run concurrently.
 
@@ -261,7 +267,7 @@ WRITE PATH (copy verbatim, do not construct):
 Decisions/[slug]/_positions/challenger.md
 ```
 
-Wait for the challenger to finish, then synthesize.
+Save this prompt to `Decisions/[slug]/_prompts/challenger.md` before sending it. Wait for the challenger to finish, then synthesize.
 
 ---
 
@@ -274,6 +280,9 @@ Wait for the challenger to finish, then synthesize.
 3. **Resolve, don't list** — make the call. Say what to do, why, what tradeoff is being accepted, and what risk remains. Ban mushy "consider exploring" language.
 4. **Decision Quality** — verify the recommendation satisfies all six elements: frame, alternatives, information, values, reasoning, commitment.
 5. **RAPID / DACI** — assign owner, accountable executor, who's informed, and the next action with a deadline.
+6. **Check the advisors' numbers.** Re-derive every figure an advisor's argument leans on. If one is wrong (double-counted hours, a cost every option pays anyway), correct it in the synthesis and record the correction for the report. Never quietly change it.
+
+The council recommends; the owner decides. Write the recommendation as a recommendation, and leave the owner's decision open until they give it.
 
 Write the Decision Council Brief (template below) to `Decisions/[slug]/[YYYY-MM-DD]-[slug]-decision.md`.
 
@@ -300,6 +309,21 @@ Write the Decision Council Brief (template below) to `Decisions/[slug]/[YYYY-MM-
 - [ ] Output supports the human as decision-maker
 
 Append the decision log: what was decided, why, who owns it, what triggers a revisit.
+
+---
+
+## Phase 6 — Report
+
+**Actor:** You, direct.
+
+Every run ends with one report the owner can read in five minutes: plain language up top, the full record of the run in the appendix. Read `report/report-guide.md` in this skill folder for the section order, the writing rules and the data schema.
+
+1. Write `Decisions/[slug]/report-data.json` from the synthesis, following the guide. Plain language, advisors named by function, terms explained, the recommendation first. Fill `independence` (did the brief lean, did the agreement survive the challenger) and `corrections`.
+2. Build the page: `bash [this skill folder]/report/build-report.sh Decisions/[slug]`. The script copies the brief, every prompt and every memo in word for word. Never retype them.
+3. If a tool for publishing pages or artifacts is available, publish `report.html` as a private page and give the owner the link. Otherwise give the file path.
+4. When the owner decides, set `owner_decision` (accepted or changed, with the date and any note) and rebuild.
+
+The default look is neutral. The owner can set their own colours and fonts in `theme` (see the guide).
 
 ---
 
@@ -369,3 +393,6 @@ Scoped research, not Deep Research. Default to a targeted scan.
 - [ ] If the board converged, the challenger red-teamed the consensus before synthesis
 - [ ] Synthesis made a clear call with an owner and next action
 - [ ] Decision Council Brief + log saved to `Decisions/[slug]/`
+- [ ] Every prompt saved to `_prompts/` as sent
+- [ ] Advisors' numbers checked; any correction recorded
+- [ ] Report built (`report.html`), recommendation marked as pending the owner's decision, and shared as a link or file path
