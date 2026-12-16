@@ -18,6 +18,7 @@ Type `/` to run a skill, or describe what you want and Claude reaches for the ri
 
 **Run your day**
 - `/daily-brief`: a morning brief shaped to your role and priorities
+- `/whats-new`: a monthly update on what changed in Claude, picked for your work, with things to try and changes to things you already use
 - `/meeting-prep`: a strategic brief for any upcoming meeting
 - `/humanize`: rewrites AI-sounding text to match your voice
 

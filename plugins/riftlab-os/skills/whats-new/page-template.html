@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in Claude, [Month Year]</title>
+<style>
+:root{--bg:#fff;--ink:#141414;--mut:#57544e;--sf:#f4f4f2;--rule:#dcdcd8;--accent:#2e6f8e;--link:#1f5873;--hero:#141414;--hero-ink:#f5f5f3;--hero-mut:#b4b4ae}
+@media(prefers-color-scheme:dark){:root{--bg:#111214;--ink:#e9e8e4;--mut:#a9a7a1;--sf:#1a1b1e;--rule:#303237;--link:#7fb6d1}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--hero);color:var(--hero-ink)}
+header p{color:var(--hero-mut);margin:8px 0 0}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 20px}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--accent);margin-top:12px}
+h3{font-size:20px;line-height:1.3;margin:0 0 8px}
+a{color:var(--link)}
+section+section{border-top:1px solid var(--rule)}
+.card{background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:20px;margin-bottom:16px}
+.card p{margin:8px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;color:var(--mut)}
+.why{border-left:4px solid var(--accent);padding-left:14px}
+.src{font-size:15px}
+li{margin-bottom:6px}
+footer{color:var(--mut);font-size:15px;border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>What's new in Claude</h1>
+  <p>For [name] · [start date] to [end date] · [plan] · [where they use Claude]</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Try these</h2>
+  <!-- repeat this card, at most three -->
+  <article class="card">
+    <h3>[What you can now do]</h3>
+    <span class="tag">[date]</span><span class="tag">[beta / rolling out / plan limit, only if it applies]</span>
+    <p class="why"><b>Why you:</b> [their task, in their words, and what changes about it]</p>
+    <p><b>Try it:</b></p>
+    <ol>
+      <li>[step from the help article]</li>
+    </ol>
+    <p class="src"><a href="[url]">Source</a></p>
+  </article>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Changes to things you use</h2>
+  <!-- repeat per item, or one plain line saying nothing did -->
+  <article class="card">
+    <h3>[What changed]</h3>
+    <span class="tag">[effective date]</span>
+    <p>[what it means for them]</p>
+    <p><b>What to do:</b> [action, or "Nothing"]</p>
+    <p class="src"><a href="[url]">Source</a></p>
+  </article>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Everything else</h2>
+  <!-- repeat per area -->
+  <h3>[Area]</h3>
+  <ul>
+    <li>[one line] <a href="[url]">Source</a></li>
+  </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Dates covered: [dates actually read, and any gap]. Changes that don't apply to your plan or the way you use Claude are left out.</p>
+  <p>Sources: Anthropic's own release notes. Features roll out gradually, so something here may not be on your account yet.</p>
+</div></footer>
+
+</body>
+</html>
