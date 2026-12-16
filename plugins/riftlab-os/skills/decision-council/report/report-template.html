@@ -72,7 +72,7 @@ summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;color:var(
 summary:focus-visible{outline:2px solid var(--accent);border-radius:4px}
 pre{overflow-x:auto;background:var(--sf2);border-radius:8px;padding:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .md{max-width:76ch;font-size:16px}.md h1{font-size:24px;margin-top:8px}.md h2{font-size:21px;margin-top:24px}.md h2::after{width:36px;height:3px}.md h3{font-size:17px;margin-top:18px}
-.md table{width:auto}.md td,.md th{border:1px solid var(--rule);padding:6px 8px}
+.md table{width:auto}.scroll{overflow-x:auto}.md code{background:var(--sf2);padding:1px 4px;border-radius:4px;font-size:.92em}.md td,.md th{border:1px solid var(--rule);padding:6px 8px}
 .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-bottom:12px}
 .q{background:var(--sf);border:1px solid var(--rule);border-radius:12px;padding:16px}
 .qt{font-weight:600;margin:0 0 10px}
@@ -84,8 +84,6 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:8px;padding:14px;font-si
 </style></head><body>
 <div id="app"><p class="band">Loading the report…</p></div>
 <!--RECORD-->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
 {
 const PRESETS = {
@@ -102,7 +100,34 @@ const PRESETS = {
 const $ = id => document.getElementById(id);
 const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const raw = id => { const n = $(id); return n ? n.textContent.replace(/<\\\/script/g,'</script').trim() : ''; };
-const mdHTML = t => (window.marked && window.DOMPurify) ? DOMPurify.sanitize(marked.parse(t)) : '<pre>' + E(t) + '</pre>';
+// Small built-in Markdown reader for the memos: headings, lists, tables, bold, italics, code. Text is escaped first.
+const inl = t => t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>');
+const mdHTML = src => {
+  const L = E(src).split('\n'); let out = '', list = null, para = [];
+  const endPara = () => { if (para.length) { out += '<p>' + inl(para.join(' ')) + '</p>'; para = []; } };
+  const endList = () => { if (list) { out += '</' + list + '>'; list = null; } };
+  for (let i = 0; i < L.length; i++) {
+    const l = L[i]; let m;
+    if (!l.trim()) { endPara(); endList(); continue; }
+    if ((m = l.match(/^(#{1,6})\s+(.*)/))) { endPara(); endList(); const n = Math.min(m[1].length + 1, 4); out += `<h${n}>${inl(m[2])}</h${n}>`; continue; }
+    if (/^\s*\|/.test(l)) {
+      endPara(); endList(); const rows = [];
+      while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]); i--;
+      const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => inl(c.trim()));
+      out += '<div class="scroll"><table>' + rows.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r)).map((r, j) => '<tr>' + cells(r).map(c => j ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('') + '</table></div>';
+      continue;
+    }
+    if ((m = l.match(/^\s*([-*+]|\d+[.)])\s+(.*)/))) {
+      endPara(); const t = /\d/.test(m[1]) ? 'ol' : 'ul';
+      if (list !== t) { endList(); out += '<' + t + '>'; list = t; }
+      out += '<li>' + inl(m[2]) + '</li>'; continue;
+    }
+    if (list && /^\s+\S/.test(l)) { out = out.replace(/<\/li>$/, ' ' + inl(l.trim()) + '</li>'); continue; }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { endPara(); endList(); out += '<hr>'; continue; }
+    endList(); para.push(l.trim());
+  }
+  endPara(); endList(); return out;
+};
 const ul = a => a && a.length ? '<ul>' + a.map(x => '<li>' + E(x) + '</li>').join('') + '</ul>' : '';
 const paras = a => (a || []).map(x => '<p>' + E(x) + '</p>').join('');
 const sec = (id, title, lead, body) => `<section class="band" id="${id}"><div class="wrap"><h2>${E(title)}</h2>${lead ? `<p class="lead">${E(lead)}</p>` : ''}${body}</div></section>`;

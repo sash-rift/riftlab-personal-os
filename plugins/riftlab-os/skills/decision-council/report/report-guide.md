@@ -9,12 +9,32 @@ The report has two layers:
 
 ## How it is built
 
+Nothing to install. You build the report with your own file tools (read and write), so it works on any computer that runs Claude Code. The page needs no internet to read; fonts load when online and fall back to system fonts when not.
+
 1. During the run, save each advisor prompt (and the challenger prompt) to `Decisions/[slug]/_prompts/[seat].md` exactly as sent.
 2. After synthesis, write `Decisions/[slug]/report-data.json` following the schema below.
-3. Run `bash [this skill folder]/report/build-report.sh Decisions/[slug]`. It writes `Decisions/[slug]/report.html`.
-4. If an artifacts or page-publishing tool is available, publish `report.html` as a private page and give the owner the link. Otherwise give the file path; it opens in any browser.
+3. Read `report-template.html` in this folder. Write `Decisions/[slug]/report.html` with the template's exact content, replacing the single line `<!--RECORD-->` with these blocks, in this order:
 
-When the owner decides, update `owner_decision` in the JSON and rebuild. Don't rewrite the rest.
+   ```html
+   <script type="application/json" id="report-data">
+   ...the contents of report-data.json...
+   </script>
+   <script type="text/markdown" id="md-brief">
+   ...the contents of _brief.md...
+   </script>
+   <script type="text/plain" id="prompt-cmo">
+   ...the contents of _prompts/cmo.md...
+   </script>
+   <script type="text/markdown" id="md-cmo">
+   ...the contents of _positions/cmo.md...
+   </script>
+   ```
+
+   Add one `prompt-[seat]` and one `md-[seat]` block per file in `_prompts/` and `_positions/`, including `challenger` when it ran. Copy each file's text exactly, character for character: this is the record. If any text contains `</script`, write it as `<\/script` so the block doesn't close early. Change nothing else in the template.
+4. Check the result: the file must still contain the template's closing `</body></html>`, and one `md-` block per file in `_positions/`.
+5. If a tool for publishing pages or artifacts is available, publish `report.html` as a private page and give the owner the link. Otherwise give the file path; it opens in any browser by double-clicking.
+
+When the owner decides, update `owner_decision` in both `report-data.json` and the `report-data` block of `report.html`. Don't rewrite the rest.
 
 ## Writing rules
 

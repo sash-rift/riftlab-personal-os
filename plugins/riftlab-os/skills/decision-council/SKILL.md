@@ -319,9 +319,9 @@ Append the decision log: what was decided, why, who owns it, what triggers a rev
 Every run ends with one report the owner can read in five minutes: plain language up top, the full record of the run in the appendix. Read `report/report-guide.md` in this skill folder for the section order, the writing rules and the data schema.
 
 1. Write `Decisions/[slug]/report-data.json` from the synthesis, following the guide. Plain language, advisors named by function, terms explained, the recommendation first. Fill `independence` (did the brief lean, did the agreement survive the challenger) and `corrections`.
-2. Build the page: `bash [this skill folder]/report/build-report.sh Decisions/[slug]`. The script copies the brief, every prompt and every memo in word for word. Never retype them.
-3. If a tool for publishing pages or artifacts is available, publish `report.html` as a private page and give the owner the link. Otherwise give the file path.
-4. When the owner decides, set `owner_decision` (accepted or changed, with the date and any note) and rebuild.
+2. Build the page with your own file tools, nothing to install: read `report/report-template.html`, then write `Decisions/[slug]/report.html` as the template with the record (the data, the brief, every prompt, every memo) placed at its `<!--RECORD-->` line. The guide gives the exact block format. Copy the record word for word; never summarize or retype it from memory.
+3. If a tool for publishing pages or artifacts is available, publish `report.html` as a private page and give the owner the link. Otherwise give the file path; it opens in any browser.
+4. When the owner decides, set `owner_decision` (accepted or changed, with the date and any note) in the data file and in the report.
 
 The default look is neutral. The owner can set their own colours and fonts in `theme` (see the guide).
 
